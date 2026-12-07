@@ -36,15 +36,29 @@ NURIKAE_URL = "https://px.a8.net/svt/ejp?a8mat=4BGV62+4LIJQ2+410U+60OXE"
 NURIKAE_CODE = """<a href="https://px.a8.net/svt/ejp?a8mat=4BGV62+4LIJQ2+410U+60OXE" rel="nofollow">ヌリカエで外壁塗装の適正価格をチェック</a>
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGV62+4LIJQ2+410U+60OXE" alt="">"""
 
+# 外壁塗装パートナーズ（A8・提携承認 2026-12-07、広告主：株式会社ソーラーパートナーズ、¥14,000/件）の広告コード。
+# 素材ID 002（テキスト、EPC順最上位）
+PARTNERS_URL = "https://px.a8.net/svt/ejp?a8mat=4BGV62+4KBOII+3LME+BX3J6"
+PARTNERS_CODE = """<a href="https://px.a8.net/svt/ejp?a8mat=4BGV62+4KBOII+3LME+BX3J6" rel="nofollow">外壁塗装パートナーズ</a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGV62+4KBOII+3LME+BX3J6" alt="">"""
+
 def cta_block():
     if not NURIKAE_URL:
         return '<div class="placeholder">見積もり比較サービスへの案内は準備中です。</div>'
+    partners = partners_block()
     return f"""<div class="card" style="border:2px solid #0f766e">
 <p class="small" style="margin:0 0 6px">広告（アフィリエイト）</p>
 <p style="margin:0 0 8px"><strong>自分の家の見積もり額を確認する</strong></p>
 <p style="margin:0 0 10px">助成金の有無を確認したら、次は実際の見積もり額です。外壁塗装の一括見積もりサービス「ヌリカエ」で、複数社の見積もりをまとめて取ることができます。</p>
 <p style="margin:0">{NURIKAE_CODE}</p>
+{partners}
 </div>"""
+
+def partners_block():
+    if not PARTNERS_URL:
+        return ""
+    return f"""<p style="margin:12px 0 10px">もう1つの選択肢として、見積もりの比較サービス「外壁塗装パートナーズ」もあります。希望条件に合う業者から見積もりを取ることができます。</p>
+<p style="margin:0">{PARTNERS_CODE}</p>"""
 
 def esc(s):
     return html.escape((s or "").strip())
