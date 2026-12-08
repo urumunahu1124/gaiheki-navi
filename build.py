@@ -125,7 +125,16 @@ def load_rows():
                 r.update(ov)
     return rows
 
-def city_page(r):
+def city_page(r, all_rows=None):
+    others = ""
+    if all_rows:
+        links = " ｜ ".join(
+            f'<a href="../{o["_slug"]}/index.html">{esc(o["自治体名"])}</a>'
+            for o in all_rows if o["自治体名"] != r["自治体名"]
+        )
+        others = f"""
+<h2>他の自治体の外壁塗装助成金</h2>
+<div class="card"><p style="margin:0">{links}</p></div>"""
     name, pref = r["自治体名"], r["都道府県"]
     yes = r["制度の有無"].strip() == "あり"
     cls = "yes" if yes else "no"
@@ -165,6 +174,7 @@ def city_page(r):
 {alt}
 <h2>見積もりを取る前に</h2>
 {cta_block()}
+{others}
 <div class="notice">注意：制度内容は変更・終了する場合があります。申請前に必ず自治体公式ページで最新情報を確認してください。特に「工事前の申請が必要」な制度では、契約・着工の順番を間違えると対象外になります。</div>
 """
     return layout(f"{name}の外壁塗装助成金・補助金", body, depth=2)
@@ -182,7 +192,7 @@ def main():
     for r in rows:
         d = ROOT / "subsidies" / r["_slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(city_page(r), encoding="utf-8")
+        (d / "index.html").write_text(city_page(r, rows), encoding="utf-8")
 
     # DBインデックス
     def city_li(r):
